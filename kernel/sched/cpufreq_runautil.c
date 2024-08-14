@@ -1310,7 +1310,7 @@ static struct cpufreq_governor runautil_gov = {
 	.limits = rungov_limits,
 };
 
-#ifdef CONFIG_CPU_FREQ_DEFAULT_GOV_runautil
+#ifdef CONFIG_CPU_FREQ_DEFAULT_GOV_RUNAUTIL
 struct cpufreq_governor *cpufreq_default_governor(void)
 {
 	return &runautil_gov;
