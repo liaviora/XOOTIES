@@ -636,7 +636,7 @@
 
 			qcom,gpu-pwrlevel@0 {
 				reg = <0>;
-				qcom,gpu-freq = <695000000>;
+				qcom,gpu-freq = <735000000>;
 				qcom,bus-freq = <11>;
 				qcom,bus-min = <11>;
 				qcom,bus-max = <11>;
@@ -676,7 +676,7 @@
 
 			qcom,gpu-pwrlevel@5 {
 				reg = <5>;
-				qcom,gpu-freq = <135000000>;
+				qcom,gpu-freq = <175000000>;
 				qcom,bus-freq = <2>;
 				qcom,bus-min = <2>;
 				qcom,bus-max = <4>;
@@ -699,7 +699,7 @@
 
 			qcom,gpu-pwrlevel@0 {
 				reg = <0>;
-				qcom,gpu-freq = <695000000>;
+				qcom,gpu-freq = <735000000>;
 				qcom,bus-freq = <11>;
 				qcom,bus-min = <11>;
 				qcom,bus-max = <11>;
@@ -739,7 +739,7 @@
 
 			qcom,gpu-pwrlevel@5 {
 				reg = <5>;
-				qcom,gpu-freq = <135000000>;
+				qcom,gpu-freq = <175000000>;
 				qcom,bus-freq = <2>;
 				qcom,bus-min = <2>;
 				qcom,bus-max = <4>;
