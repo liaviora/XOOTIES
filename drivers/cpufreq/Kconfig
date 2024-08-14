@@ -121,13 +121,13 @@ config CPU_FREQ_DEFAULT_GOV_INTERACTIVE
 	  loading your cpufreq low-level hardware driver, using the
 	  'interactive' governor for latency-sensitive workloads.
 
-config CPU_FREQ_DEFAULT_GOV_SMURFUTIL
-	bool "smurfutil"
+config CPU_FREQ_DEFAULT_GOV_RUNAUTIL
+	bool "runautil"
 	depends on SMP
-	select CPU_FREQ_GOV_SMURFUTIL
+	select CPU_FREQ_GOV_RUNAUTIL
 	select CPU_FREQ_GOV_PERFORMANCE
 	help
-	  Use the 'smurfutil' CPUFreq governor by default. If unsure,
+	  Use the 'runautil' CPUFreq governor by default. If unsure,
 	  have a look at the help section of that governor. The fallback
 	  governor will be 'performance'.
 
@@ -222,8 +222,8 @@ config CPU_FREQ_GOV_CONSERVATIVE
 
 	  If in doubt, say N.
 
-config CPU_FREQ_GOV_SMURFUTIL
-	bool "'smurfutil' cpufreq policy governor"
+config CPU_FREQ_GOV_RUNAUTIL
+	bool "'runautil' cpufreq policy governor"
 	depends on CPU_FREQ && SMP
 	select CPU_FREQ_GOV_ATTR_SET
 	select IRQ_WORK
@@ -571,13 +571,13 @@ config MAX_BOOST_STUNE_OFFSET
 
 config  GPU_BOOST_FREQ
 	int "Boost GPU to given frequency"
-	default '345'
+	default '315'
 	help
 	  Boosts GPU to given frequency
 
 config  GPU_MIN_FREQ
 	int "MIN GPU frequency"
-	default '257'
+	default '225'
 	help
 	  MIN GPU frequency
 
