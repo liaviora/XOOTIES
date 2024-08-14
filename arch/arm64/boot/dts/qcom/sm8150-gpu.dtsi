@@ -31,8 +31,8 @@
 
 	gpu_opp_table: gpu-opp-table {
 		compatible = "operating-points-v2";
-		opp-695000000 {
-			opp-hz = /bits/ 64 <695000000>;
+		opp-735000000 {
+			opp-hz = /bits/ 64 <735000000>;
 			opp-microvolt = <RPMH_REGULATOR_LEVEL_NOM_L2>;
 		};
 
@@ -56,8 +56,8 @@
 			opp-microvolt = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
 		};
 
-		opp-135000000 {
-			opp-hz = /bits/ 64 <135000000>;
+		opp-175000000 {
+			opp-hz = /bits/ 64 <175000000>;
 			opp-microvolt = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
 		};
 	};
@@ -245,7 +245,7 @@
 
 			qcom,gpu-pwrlevel@0 {
 				reg = <0>;
-				qcom,gpu-freq = <695000000>;
+				qcom,gpu-freq = <735000000>;
 				qcom,bus-freq = <11>;
 				qcom,bus-min = <11>;
 				qcom,bus-max = <11>;
@@ -287,7 +287,7 @@
 
 			qcom,gpu-pwrlevel@5 {
 				reg = <5>;
-				qcom,gpu-freq = <135000000>;
+				qcom,gpu-freq = <175000000>;
 				qcom,bus-freq = <2>;
 				qcom,bus-min = <2>;
 				qcom,bus-max = <4>;
