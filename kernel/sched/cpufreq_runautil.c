@@ -1284,7 +1284,6 @@ static void rungov_limits(struct cpufreq_policy *policy)
 {
 	struct rungov_policy *sg_policy = policy->governor_data;
 	unsigned int ret;
-	int cpu;
 
 	if (!policy->fast_switch_enabled) {
 		mutex_lock(&sg_policy->work_lock);
