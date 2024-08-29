@@ -46,8 +46,8 @@ echo "-------------------"
 echo -e "${restore}"
 
 echo
-make CC=clang CXX=clang++ O=out-clangxx $DEFCONFIG
-make CC=clang CXX=clang++ O=out-clangxx $THREAD 2>&1 | tee ${HOME}/CANBERRY7.0/out-raphael/kernel.log
+make CC=clang CXX=clang++ O=out-raphael $DEFCONFIG
+make CC=clang CXX=clang++ O=out-raphael $THREAD 2>&1 | tee ${HOME}/CANBERRY7.0/out-raphael/kernel.log
 
 echo -e "${green}"
 echo "-------------------"
