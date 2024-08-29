@@ -23,7 +23,7 @@ DEFCONFIG="cepheus_defconfig"
 
 # Paths
 KERNEL_DIR=`pwd`
-ZIMAGE_DIR="${HOME}/CANBERRY7.0/out-clang/arch/arm64/boot/"
+ZIMAGE_DIR="${HOME}/CANBERRY7.0/out-cepheus/arch/arm64/boot/"
 
 # Kernel Details
 VER=".7.0"
@@ -46,8 +46,8 @@ echo "-------------------"
 echo -e "${restore}"
 
 echo
-make CC=clang CXX=clang++ O=out-clang $DEFCONFIG
-make CC=clang CXX=clang++ O=out-clang $THREAD 2>&1 | tee ${HOME}/CANBERRY7.0/out-clang/kernel.log
+make CC=clang CXX=clang++ O=out-cepheus $DEFCONFIG
+make CC=clang CXX=clang++ O=out-cepheus $THREAD 2>&1 | tee ${HOME}/CANBERRY7.0/out-cepheus/kernel.log
 
 echo -e "${green}"
 echo "-------------------"
