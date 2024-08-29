@@ -62,13 +62,12 @@ static void etm4_os_unlock(struct etmv4_drvdata *drvdata)
 
 static bool etm4_arch_supported(u8 arch)
 {
-	switch (arch) {
-	case ETM_ARCH_MAJOR_V4:
-		break;
-	default:
-		return false;
+	/* Mask out the minor version number */
+	switch (arch & 0xf0) {
+ 	case ETM_ARCH_V4:
+ 		break;
+ 	default:
 	}
-	return true;
 }
 
 static int etm4_cpu_id(struct coresight_device *csdev)
