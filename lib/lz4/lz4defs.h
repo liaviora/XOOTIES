@@ -1,3 +1,4 @@
+
 #ifndef __LZ4DEFS_H__
 #define __LZ4DEFS_H__
 
@@ -48,7 +49,7 @@
 typedef uint8_t BYTE;
 typedef uint16_t U16;
 typedef uint32_t U32;
-typedef	int32_t S32;
+typedef int32_t S32;
 typedef uint64_t U64;
 typedef uintptr_t uptrval;
 
@@ -74,8 +75,6 @@ typedef uintptr_t uptrval;
 #ifndef assert
 #define assert(condition) ((void)0)
 #endif
-
-
 
 /*-************************************
  *	Constants
@@ -103,14 +102,13 @@ typedef U64 reg_t; /* 64-bits in x32 mode */
 #else
 typedef size_t reg_t; /* 32-bits in x32 mode */
 #endif
+
 #define STEPSIZE sizeof(size_t)
 
 #define ML_BITS 4
 #define ML_MASK ((1U << ML_BITS) - 1)
 #define RUN_BITS (8 - ML_BITS)
 #define RUN_MASK ((1U << RUN_BITS) - 1)
-
-#define LZ4_memmove(dst, src, size) __builtin_memmove(dst, src, size)
 
 /*-************************************
  *	Reading and writing into memory
@@ -149,6 +147,17 @@ static FORCE_INLINE void LZ4_writeLE16(void *memPtr, U16 value)
 {
 	return put_unaligned_le16(value, memPtr);
 }
+
+/*
+ * LZ4 relies on memcpy with a constant size being inlined. In freestanding
+ * environments, the compiler can't assume the implementation of memcpy() is
+ * standard compliant, so apply its specialized memcpy() inlining logic. When
+ * possible, use __builtin_memcpy() to tell the compiler to analyze memcpy()
+ * as-if it were standard compliant, so it can inline it in freestanding
+ * environments. This is needed when decompressing the Linux Kernel, for example.
+ */
+#define LZ4_memcpy(dst, src, size) __builtin_memcpy(dst, src, size)
+#define LZ4_memmove(dst, src, size) __builtin_memmove(dst, src, size)
 
 /* customized variant of memcpy, which can overwrite up to 8 bytes beyond dstEnd */
 static FORCE_INLINE void LZ4_wildCopy8(void *dstPtr, const void *srcPtr,
@@ -191,15 +200,12 @@ static FORCE_INLINE unsigned int LZ4_count(const BYTE *pIn, const BYTE *pMatch,
 
 	while (likely(pIn < pInLimit - (STEPSIZE - 1))) {
 		reg_t const diff = LZ4_read_ARCH(pMatch) ^ LZ4_read_ARCH(pIn);
-
 		if (!diff) {
 			pIn += STEPSIZE;
 			pMatch += STEPSIZE;
 			continue;
 		}
-
 		pIn += LZ4_NbCommonBytes(diff);
-
 		return (unsigned)(pIn - pStart);
 	}
 
@@ -207,17 +213,13 @@ static FORCE_INLINE unsigned int LZ4_count(const BYTE *pIn, const BYTE *pMatch,
 	    (LZ4_read32(pMatch) == LZ4_read32(pIn))) {
 		pIn += 4;
 		pMatch += 4;
-		pIn += 4;
-		pMatch += 4;
 	}
 	if ((pIn < (pInLimit - 1)) && (LZ4_read16(pMatch) == LZ4_read16(pIn))) {
 		pIn += 2;
 		pMatch += 2;
 	}
-
 	if ((pIn < pInLimit) && (*pMatch == *pIn))
 		pIn++;
-
 	return (unsigned)(pIn - pStart);
 }
 
@@ -237,7 +239,9 @@ typedef enum {
 typedef enum { noDictIssue = 0, dictSmall } dictIssue_directive;
 
 typedef enum { endOnOutputSize = 0, endOnInputSize = 1 } endCondition_directive;
-typedef enum { full = 0, partial = 1 } earlyEnd_directive;
+typedef enum { decode_full_block = 0, partial_decode = 1 } earlyEnd_directive;
+
 #define LZ4_STATIC_ASSERT(c) BUILD_BUG_ON(!(c))
 
 #endif
+

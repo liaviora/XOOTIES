@@ -202,6 +202,7 @@ static const BYTE *LZ4_getPositionOnHash(U32 h, void *tableBase,
 					 const BYTE *srcBase)
 {
 	if (tableType == byPtr) {
+		const BYTE **hashTable = (const BYTE **)tableBase;
 		return hashTable[h];
 	}
 
@@ -262,7 +263,6 @@ static FORCE_INLINE void LZ4_prepareTable(LZ4_stream_t_internal *const cctx,
 		DEBUGLOG(5, "LZ4_prepareTable: adding 64KB to currentOffset");
 		cctx->currentOffset += 64 * KB;
 	}
-}
 	/* Finally, clear history */
 	cctx->dictCtx = NULL;
 	cctx->dictionary = NULL;
@@ -356,8 +356,6 @@ static FORCE_INLINE int LZ4_compress_generic_validated(
 	}
 	cctx->currentOffset += (U32)inputSize;
 	cctx->tableType = (U32)tableType;
-		return 0;
-	}
 
 	if (inputSize < LZ4_minLength)
 		goto _last_literals; /* Input too small, no compression (all literals) */
@@ -374,7 +372,6 @@ static FORCE_INLINE int LZ4_compress_generic_validated(
 		const BYTE *filledIp;
 
 		/* Find a match */
-		{
 		if (tableType == byPtr) {
 			const BYTE *forwardIp = ip;
 			int step = 1;
@@ -397,10 +394,10 @@ static FORCE_INLINE int LZ4_compress_generic_validated(
 				LZ4_putPositionOnHash(ip, h, cctx->hashTable,
 						      tableType, base);
 
-				} while ((match + LZ4_DISTANCE_MAX < ip) ||
+			} while ((match + LZ4_DISTANCE_MAX < ip) ||
 				 (LZ4_read32(match) != LZ4_read32(ip)));
 
-				} else { /* byU32, byU16 */
+		} else { /* byU32, byU16 */
 
 			const BYTE *forwardIp = ip;
 			int step = 1;
@@ -451,7 +448,7 @@ static FORCE_INLINE int LZ4_compress_generic_validated(
 					} else {
 						match = base + matchIndex;
 						lowLimit = (const BYTE *)source;
-				}
+					}
 				} else { /* single continuous memory segment */
 					match = base + matchIndex;
 				}
@@ -887,8 +884,6 @@ int LZ4_compress_fast_extState(void *state, const char *source, char *dest,
 				maxOutputSize, limitedOutput, tableType, noDict,
 				noDictIssue, acceleration);
 		}
-				maxOutputSize, limitedOutput, tableType, noDict,
-				noDictIssue, acceleration);
 	}
 }
 
