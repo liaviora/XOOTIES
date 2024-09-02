@@ -1,4 +1,3 @@
-
 #ifndef __LZ4DEFS_H__
 #define __LZ4DEFS_H__
 
@@ -244,4 +243,3 @@ typedef enum { decode_full_block = 0, partial_decode = 1 } earlyEnd_directive;
 #define LZ4_STATIC_ASSERT(c) BUILD_BUG_ON(!(c))
 
 #endif
-
