@@ -644,7 +644,7 @@ TRACE_EVENT(sugov_next_freq,
 		      __entry->freq)
 );
 
-TRACE_EVENT(xiogov_util_update,
+TRACE_EVENT(nindigov_util_update,
 	    TP_PROTO(int cpu,
 		     unsigned long util, unsigned long avg_cap,
 		     unsigned long max_cap, unsigned long nl, unsigned long pl,
@@ -674,7 +674,7 @@ TRACE_EVENT(xiogov_util_update,
 		      __entry->pl, __entry->flags)
 );
 
-TRACE_EVENT(xiogov_next_freq,
+TRACE_EVENT(nindigov_next_freq,
 	    TP_PROTO(unsigned int cpu, unsigned long util, unsigned long max,
 		     unsigned int freq),
 	    TP_ARGS(cpu, util, max, freq),

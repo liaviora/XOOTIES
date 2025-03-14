@@ -121,13 +121,13 @@ config CPU_FREQ_DEFAULT_GOV_INTERACTIVE
 	  loading your cpufreq low-level hardware driver, using the
 	  'interactive' governor for latency-sensitive workloads.
 
-config CPU_FREQ_DEFAULT_GOV_XIORAWA
-	bool "xiorawa"
+config CPU_FREQ_DEFAULT_GOV_NINDI
+	bool "nindiLV"
 	depends on SMP
 	select CPU_FREQ_GOV_XIORAWA
 	select CPU_FREQ_GOV_PERFORMANCE
 	help
-	  Use the 'xiorawa' CPUFreq governor by default. If unsure,
+	  Use the 'nindiLV' CPUFreq governor by default. If unsure,
 	  have a look at the help section of that governor. The fallback
 	  governor will be 'performance'.
 	  
@@ -213,8 +213,8 @@ config CPU_FREQ_GOV_CONSERVATIVE
 
 	  If in doubt, say N.
 
-config CPU_FREQ_GOV_XIORAWA
-	bool "'xiorawa' cpufreq policy governor"
+config CPU_FREQ_GOV_NINDI
+	bool "'nindiLV' cpufreq policy governor"
 	depends on CPU_FREQ && SMP
 	select CPU_FREQ_GOV_ATTR_SET
 	select IRQ_WORK
