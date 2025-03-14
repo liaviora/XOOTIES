@@ -34,8 +34,8 @@ AK_VER="$BASE_AK_VER$VER"
 export LOCALVERSION=~`echo $AK_VER`
 export ARCH=arm64
 export SUBARCH=arm64
-export KBUILD_BUILD_USER=Xiorawa
-export KBUILD_BUILD_HOST=Ubuntu24.04
+export KBUILD_BUILD_USER=|Lovietanindi
+export KBUILD_BUILD_HOST=Fedora41
 
 DATE_START=$(date +"%s")
 
