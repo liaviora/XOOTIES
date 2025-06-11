@@ -1,0 +1,3 @@
+Kernel supports wireguard version 1.0.20220627
+Bug fixes on F2FS
+Updating GPU clock to 745Mhz
