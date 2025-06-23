@@ -6,7 +6,7 @@ cd ~/CANBERRY7.0/
 cp -v Makefile.clang11 Makefile
 
 # Resources
-THREAD="-j2"
+THREAD="-j1"
 KERNEL="Image"
 DTBIMAGE="dtb"
 
@@ -34,8 +34,8 @@ AK_VER="$BASE_AK_VER$VER"
 export LOCALVERSION=~`echo $AK_VER`
 export ARCH=arm64
 export SUBARCH=arm64
-export KBUILD_BUILD_USER=|Lovietanindi
-export KBUILD_BUILD_HOST=Fedora41
+export KBUILD_BUILD_USER=Lovieta
+export KBUILD_BUILD_HOST=IxoraLT
 
 DATE_START=$(date +"%s")
 
