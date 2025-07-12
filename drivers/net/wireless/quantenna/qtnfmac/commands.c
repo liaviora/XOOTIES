@@ -191,6 +191,7 @@ int qtnf_cmd_send_config_ap(struct qtnf_vif *vif)
 	u16 res_code = QLINK_CMD_RESULT_OK;
 	int ret;
 	int i;
+	int n;
 
 	cmd_skb = qtnf_cmd_alloc_new_cmdskb(vif->mac->macid, vif->vifid,
 					    QLINK_CMD_CONFIG_AP,
@@ -224,9 +225,9 @@ int qtnf_cmd_send_config_ap(struct qtnf_vif *vif)
 	for (i = 0; i < QLINK_MAX_NR_CIPHER_SUITES; i++)
 		aen.ciphers_pairwise[i] = cpu_to_le32(
 					bss_cfg->crypto.ciphers_pairwise[i]);
-	aen.n_akm_suites = cpu_to_le32(
-					bss_cfg->crypto.n_akm_suites);
-	for (i = 0; i < QLINK_MAX_NR_AKM_SUITES; i++)
+	n = min(QLINK_MAX_NR_AKM_SUITES, bss_cfg->crypto.n_akm_suites);
+	aen->n_akm_suites = cpu_to_le32(n);
+	for (i = 0; i < n; i++)
 		aen.akm_suites[i] = cpu_to_le32(
 					bss_cfg->crypto.akm_suites[i]);
 	aen.control_port = bss_cfg->crypto.control_port;
@@ -2042,6 +2043,7 @@ int qtnf_cmd_send_connect(struct qtnf_vif *vif,
 	u16 res_code = QLINK_CMD_RESULT_OK;
 	int ret;
 	int i;
+	int n;
 
 	cmd_skb = qtnf_cmd_alloc_new_cmdskb(vif->mac->macid, vif->vifid,
 					    QLINK_CMD_CONNECT,
@@ -2073,9 +2075,10 @@ int qtnf_cmd_send_connect(struct qtnf_vif *vif,
 		aen.ciphers_pairwise[i] = cpu_to_le32(
 					bss_cfg->crypto.ciphers_pairwise[i]);
 
-	aen.n_akm_suites = cpu_to_le32(bss_cfg->crypto.n_akm_suites);
+	n = min(QLINK_MAX_NR_AKM_SUITES, bss_cfg->crypto.n_akm_suites);
+	aen->n_akm_suites = cpu_to_le32(n);
 
-	for (i = 0; i < QLINK_MAX_NR_AKM_SUITES; i++)
+	for (i = 0; i < n; i++)
 		aen.akm_suites[i] = cpu_to_le32(
 					bss_cfg->crypto.akm_suites[i]);
 
