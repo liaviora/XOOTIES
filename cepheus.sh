@@ -1,63 +1,65 @@
 #!/bin/bash
-rm .version
-
-clear
-cd ~/CANBERRY7.0/
-cp -v Makefile.clang11 Makefile
 
 # Resources
-THREAD="-j1"
-KERNEL="Image"
-DTBIMAGE="dtb"
+THREAD=-j2
+DEFCONFIG=cepheus_defconfig
+ANYKERNEL3_DIR=$PWD/AnyKernel3/
+FINAL_KERNEL_ZIP=CANBERRY.7.0-KSUN-V1.0.9.zip
 
-export CLANG_PATH=~/toolchain/Clang-11/bin/
+# Kernel Details
+VER=.7.0
+BASE_AK_VER=CANBERRY
+AK_VER=$BASE_AK_VER$VER
+export LOCALVERSION=-$AK_VER
+export KBUILD_BUILD_USER=Lovieta
+export KBUILD_BUILD_HOST=IxoraLT
+
+
+export CLANG_PATH=${HOME}/toolchain/Clang-11/bin/
 export PATH=${CLANG_PATH}:${PATH}
 export CLANG_TRIPLE=aarch64-linux-gnu-
 export CROSS_COMPILE=${HOME}/toolchain/aarch64-linux-android-4.9/bin/aarch64-linux-android-
 export CROSS_COMPILE_ARM32=${HOME}/toolchain/arm-linux-androideabi-4.9/bin/arm-linux-androideabi-
-export KBUILD_COMPILER_STRING=${HOME}/toolchain/Clang-11/bin/clang --version | head -n 1 | perl -pe 's/\(http.*?\)//gs' | sed -e 's/  */ /g' -e 's/[[:space:]]*$//'
+export ARCH=arm64
+export SUBARCH=arm64
 export CXXFLAGS="$CXXFLAGS -fPIC"
 export DTC_EXT=${HOME}/toolchain/dtc/dtc-1.4.4/prebuilt/dtc
 
-DEFCONFIG="cepheus_defconfig"
-
 # Paths
-KERNEL_DIR=`pwd`
-ZIMAGE_DIR="${HOME}/CANBERRY7.0/out-cepheus/arch/arm64/boot/"
-
-# Kernel Details
-VER=".7.0"
-
-# Vars
-BASE_AK_VER="CANBERRY"
-AK_VER="$BASE_AK_VER$VER"
-export LOCALVERSION=~`echo $AK_VER`
-export ARCH=arm64
-export SUBARCH=arm64
-export KBUILD_BUILD_USER=Lovieta
-export KBUILD_BUILD_HOST=IxoraLT
+ZIMAGE_DIR=${PWD}/out-cepheus/arch/arm64/boot/
 
 DATE_START=$(date +"%s")
 
-echo -e "${green}"
-echo "-------------------"
-echo "Making Kernel:"
-echo "-------------------"
-echo -e "${restore}"
-
-echo
+echo -e '\033[1;33m' "===Making Kernel===$nocol"
+echo -e '\033[1;0m' "$nocol"
 make CC=clang CXX=clang++ O=out-cepheus $DEFCONFIG
-make CC=clang CXX=clang++ O=out-cepheus $THREAD 2>&1 | tee ${HOME}/CANBERRY7.0/out-cepheus/kernel.log
+make CC=clang CXX=clang++ O=out-cepheus $THREAD | tee ${PWD}/out-cepheus/kernel.log
+echo -e '\033[1;0m' "$nocol"
+echo -e '\033[1;33m' "===Build Kernel Completed===$nocol"
 
-echo -e "${green}"
-echo "-------------------"
-echo "Build Completed in:"
-echo "-------------------"
-echo -e "${restore}"
+echo -e '\033[1;0m' "$nocol"
+echo -e '\033[1;33m' "=====Copying Image.gz-dtb=====$nocol"
+echo -e '\033[1;0m' "$nocol"
+echo -e '\033[1;38m' "$nocol"
+cp $PWD/out-cepheus/arch/arm64/boot/Image.gz-dtb $ANYKERNEL3_DIR/
+echo -e '\033[1;0m' "$nocol"
+echo -e '\033[1;33m' "===Wait Making Anykernel===$nocol"
+echo -e '\033[1;0m' "$nocol"
+echo -e '\033[1;31m' "$nocol"
+cd $ANYKERNEL3_DIR/
+zip -r9 $FINAL_KERNEL_ZIP * -x README $FINAL_KERNEL_ZIP
+cp $ANYKERNEL3_DIR/$FINAL_KERNEL_ZIP ${HOME}/CANBERRY7.0/Done/$FINAL_KERNEL_ZIP
+echo -e '\033[1;0m' "$nocol"
+echo -e '\033[01;33m' "===Completed Making Anykernel===$nocol"
+cd ..
+rm -rf $ANYKERNEL3_DIR/$FINAL_KERNEL_ZIP
+rm -rf $ANYKERNEL3_DIR/Image.gz-dtb
 
 DATE_END=$(date +"%s")
 DIFF=$(($DATE_END - $DATE_START))
-echo "Time: $(($DIFF / 60)) minute(s) and $(($DIFF % 60)) seconds."
-echo
+echo -e '\033[1;0m' "$nocol"
+echo -e '\033[1;35m' "Time: $(($DIFF / 60)) minute(s) and $(($DIFF % 60)) seconds."
+echo -e '\033[1;0m' "$nocol"
+echo -e '\033[4;33m'
 cd $ZIMAGE_DIR
 ls -a
