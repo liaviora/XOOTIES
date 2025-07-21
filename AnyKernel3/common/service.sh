@@ -2,6 +2,9 @@
 
 MODDIR=${0%/*}
 
+find /data/adb/ksu/log -type f -name "*.old.log" -delete
+echo "disabled" | tee /sys/class/thermal/thermal_zone*/mode
+
 profile_setup() {
 
 	sleep 15
@@ -83,18 +86,14 @@ echo 1612800000 > /sys/class/devfreq/soc:qcom,cpu0-cpu-l3-lat/min_freq
 echo 1612800000 > /sys/class/devfreq/soc:qcom,cpu4-cpu-l3-lat/min_freq
 echo 1612800000 > /sys/class/devfreq/soc:qcom,cpu7-cpu-l3-lat/min_freq
 
-for device in /sys/devices/platform/soc
-do
-        for llccbw in $device/*cpu-llcc-ddr-bw/devfreq/*cpu-llcc-ddr-bw
-	    do
-		    echo "1720 2929 3879 5931 6881 8136" > $llccbw/bw_hwmon/mbps_zones
-		    echo 8136 > $llccbw/max_freq
-	    done
-
-        for npubw in $device/*npu-npu-ddr-bw/devfreq/*npu-npu-ddr-bw
-	    do
-		    echo "1720 2929 3879 5931 6881 8136" > $npubw/bw_hwmon/mbps_zones
-	    done
+for device in /sys/devices/platform/soc; do
+	for llccbw in $device/*cpu-llcc-ddr-bw/devfreq/*cpu-llcc-ddr-bw; do
+		echo "1720 2929 3879 5931 6881 8136" > $llccbw/bw_hwmon/mbps_zones
+		echo 8136 > $llccbw/max_freq
+	done
+        for npubw in $device/*npu-npu-ddr-bw/devfreq/*npu-npu-ddr-bw; do
+		echo "1720 2929 3879 5931 6881 8136" > $npubw/bw_hwmon/mbps_zones
+	done
 done
 
 echo -20 > /sys/module/cpu_input_boost/parameters/flex_stune_boost_offset
@@ -131,20 +130,20 @@ echo 1885600 > /sys/module/cpu_input_boost/parameters/max_boost_freq_lp
 
 iosched_setup() {
 
-  for i in /sys/block/sd*/queue; do
-       echo "none" > $i/scheduler
-       echo 0 > $i/iosched/group_idle
-  done
+for cf in /sys/block/sd*/queue; do
+	echo "noop" > $cf/scheduler
+done
 
 for i in /sys/block/*/queue; do
-     echo 0 > $i/add_random
-     echo 0 > $i/io_poll
-     echo 0 > $i/iostats
-     echo 0 > $i/nomerges
-     echo 256 > $i/read_ahead_kb
-     echo 128 > $i/nr_requests
-     echo 0 > $i/rotational
-     echo 2 > $i/rq_affinity
+	echo "kyber" > $i/scheduler
+	echo "0" > $i/add_random
+     	echo "0" > $i/io_poll
+     	echo "0" > $i/iostats
+     	echo "0" > $i/nomerges
+     	echo "128" > $i/read_ahead_kb
+     	echo "64" > $i/nr_requests
+     	echo "0" > $i/rotational
+     	echo "2" > $i/rq_affinity
 done
 }
 
