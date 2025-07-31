@@ -130,12 +130,12 @@ echo 1885600 > /sys/module/cpu_input_boost/parameters/max_boost_freq_lp
 
 iosched_setup() {
 
-for cf in /sys/block/sd*/queue; do
-	echo "noop" > $cf/scheduler
+for a in /sys/block/sd*/queue; do
+	echo "noop" > $a/scheduler
 done
 
 for i in /sys/block/*/queue; do
-	echo "kyber" > $i/scheduler
+	echo "bfq" > $i/scheduler
 	echo "0" > $i/add_random
      	echo "0" > $i/io_poll
      	echo "0" > $i/iostats
@@ -143,7 +143,7 @@ for i in /sys/block/*/queue; do
      	echo "128" > $i/read_ahead_kb
      	echo "64" > $i/nr_requests
      	echo "0" > $i/rotational
-     	echo "2" > $i/rq_affinity
+     	echo "1" > $i/rq_affinity
 done
 }
 
