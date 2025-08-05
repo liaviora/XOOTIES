@@ -115,7 +115,7 @@ done
 
 iosched_setup() {
 for a in /sys/block/sd*/queue; do
-	echo "noop" > $a/scheduler
+	echo "cfq" > $a/scheduler
 done
 for i in /sys/block/*/queue; do
 	echo "bfq" > $i/scheduler
@@ -123,10 +123,23 @@ for i in /sys/block/*/queue; do
      	echo "0" > $i/io_poll
      	echo "0" > $i/iostats
      	echo "0" > $i/nomerges
-     	echo "0" > $i/read_ahead_kb
-     	echo "8" > $i/nr_requests
+     	echo "8192" > $i/read_ahead_kb
+     	echo "5" > $i/nr_requests
      	echo "0" > $i/rotational
-     	echo "0" > $i/rq_affinity
+     	echo "1" > $i/rq_affinity
+     	echo "0" > $i/iosched/low_latency
+     	echo "0" > $i/iosched/slice_async
+     	echo "1" > $i/iosched/slice_async_rq
+     	echo "1" > $i/iosched/slice_async_us
+# Start Tuning CFQ for Fast Storage
+	echo "0" > $i/iosched/slice_idle
+	echo "64" > $i/iosched/quantum
+	echo "1" > $i/iosched/group_idle
+# End Tuning CFQ for Fast Storage
+	echo "0" > $i/iosched/slice_idle_us
+	echo "0" > $i/iosched/slice_sync
+	echo "1" > $i/iosched/slice_sync_us
+	echo "0" > $i/iosched/group_idle_us
 done
 }
 
@@ -277,16 +290,25 @@ optimized_dalvik_vm() {
 	setprop dalvik.vm.heapsize 512m
 	setprop dalvik.vm.heaptargetutilization 0.5
 	setprop dalvik.vm.isa.arm.variant cortex-a76
-	setprop persist.dalvik.vm.dex2oat-threads 6
-	setprop dalvik.vm.dex2oat-threads 6
-	setprop dalvik.vm.image-dex2oat-threads 6
-	setprop dalvik.vm.boot-dex2oat-threads 6
+	setprop persist.dalvik.vm.dex2oat-threads 0
+	setprop dalvik.vm.bg-dex2oat-threads 0
+	setprop dalvik.vm.dex2oat-threads 0
+	setprop dalvik.vm.image-dex2oat-threads 0
+	setprop dalvik.vm.boot-dex2oat-threads 0
 	setprop dalvik.vm.jitmaxsize 256m
 	setprop dalvik.vm.jitthreshold 2500
 	setprop dalvik.vm.jittransitionweight 333
 	setprop dalvik.vm.jitprithreadweight 333
-	setprop pm.dexopt.install speed
-	setprop pm.dexopt.bg-dexopt speed
+
+	setprop pm.dexopt.ab-ota speed-profile
+	setprop pm.dexopt.bg-dexopt verify
+	setprop pm.dexopt.boot verify
+	setprop pm.dexopt.first-boot quicken
+	setprop pm.dexopt.inactive verify
+	setprop pm.dexopt.install verify
+	setprop pm.dexopt.shared verify
+	setprop pm.dexopt.disable_bg_dexopt true
+	pm bg-dexopt-job --disable
 }
 
 setup() {
