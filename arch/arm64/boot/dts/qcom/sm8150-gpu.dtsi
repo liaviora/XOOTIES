@@ -31,34 +31,34 @@
 
 	gpu_opp_table: gpu-opp-table {
 		compatible = "operating-points-v2";
-		opp-745000000 {
-			opp-hz = /bits/ 64 <745000000>;
-			opp-microvolt = <RPMH_REGULATOR_LEVEL_NOM_L2>;
-		};
-
-		opp-560000000 {
-			opp-hz = /bits/ 64 <560000000>;
+		opp-695000000 {
+			opp-hz = /bits/ 64 <695000000>;
 			opp-microvolt = <RPMH_REGULATOR_LEVEL_NOM_L1>;
 		};
 
-		opp-427000000 {
-			opp-hz = /bits/ 64 <427000000>;
+		opp-565000000 {
+			opp-hz = /bits/ 64 <565000000>;
 			opp-microvolt = <RPMH_REGULATOR_LEVEL_NOM>;
 		};
 
-		opp-315000000 {
-			opp-hz = /bits/ 64 <315000000>;
-			opp-microvolt = <RPMH_REGULATOR_LEVEL_NOM>;
+		opp-445000000 {
+			opp-hz = /bits/ 64 <445000000>;
+			opp-microvolt = <RPMH_REGULATOR_LEVEL_SVS_L2>;
 		};
 
-		opp-225000000 {
-			opp-hz = /bits/ 64 <225000000>;
-			opp-microvolt = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
+		opp-345000000 {
+			opp-hz = /bits/ 64 <345000000>;
+			opp-microvolt = <RPMH_REGULATOR_LEVEL_SVS_L1>;
 		};
 
-		opp-175000000 {
-			opp-hz = /bits/ 64 <175000000>;
-			opp-microvolt = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
+		opp-255000000 {
+			opp-hz = /bits/ 64 <255000000>;
+			opp-microvolt = <RPMH_REGULATOR_LEVEL_SVS>;
+		};
+
+		opp-245000000 {
+			opp-hz = /bits/ 64 <245000000>;
+			opp-microvolt = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
 		};
 	};
 
@@ -245,7 +245,7 @@
 
 			qcom,gpu-pwrlevel@0 {
 				reg = <0>;
-				qcom,gpu-freq = <745000000>;
+				qcom,gpu-freq = <695000000>;
 				qcom,bus-freq = <11>;
 				qcom,bus-min = <11>;
 				qcom,bus-max = <11>;
@@ -253,42 +253,42 @@
 
 			qcom,gpu-pwrlevel@1 {
 				reg = <1>;
-				qcom,gpu-freq = <560000000>;
+				qcom,gpu-freq = <565000000>;
 				qcom,bus-freq = <10>;
-				qcom,bus-min = <10>;
+				qcom,bus-min = <9>;
 				qcom,bus-max = <11>;
 			};
 
 
 			qcom,gpu-pwrlevel@2 {
 				reg = <2>;
-				qcom,gpu-freq = <427000000>;
-				qcom,bus-freq = <8>;
-				qcom,bus-min = <6>;
-				qcom,bus-max = <10>;
+				qcom,gpu-freq = <445000000>;
+				qcom,bus-freq = <9>;
+				qcom,bus-min = <8>;
+				qcom,bus-max = <11>;
 			};
 
 			qcom,gpu-pwrlevel@3 {
 				reg = <3>;
-				qcom,gpu-freq = <315000000>;
+				qcom,gpu-freq = <345000000>;
 				qcom,bus-freq = <6>;
-				qcom,bus-min = <4>;
-				qcom,bus-max = <8>;
+				qcom,bus-min = <5>;
+				qcom,bus-max = <9>;
 			};
 
 
 			qcom,gpu-pwrlevel@4 {
 				reg = <4>;
-				qcom,gpu-freq = <225000000>;
+				qcom,gpu-freq = <255000000>;
 				qcom,bus-freq = <4>;
-				qcom,bus-min = <2>;
-				qcom,bus-max = <6>;
+				qcom,bus-min = <3>;
+				qcom,bus-max = <5>;
 			};
 
 			qcom,gpu-pwrlevel@5 {
 				reg = <5>;
-				qcom,gpu-freq = <175000000>;
-				qcom,bus-freq = <2>;
+				qcom,gpu-freq = <245000000>;
+				qcom,bus-freq = <3>;
 				qcom,bus-min = <2>;
 				qcom,bus-max = <4>;
 			};
