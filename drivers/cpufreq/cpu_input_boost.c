@@ -41,7 +41,7 @@ static unsigned int remove_input_boost_freq_perf __read_mostly = CONFIG_REMOVE_I
 static unsigned int remove_input_boost_freq_gold __read_mostly = CONFIG_REMOVE_INPUT_BOOST_FREQ_GOLD;
 static unsigned int gpu_boost_freq __read_mostly = CONFIG_GPU_BOOST_FREQ;
 static unsigned int gpu_min_freq __read_mostly = CONFIG_GPU_MIN_FREQ;
-static unsigned int gpu_sleep_freq __read_mostly = 175; 
+static unsigned int gpu_sleep_freq __read_mostly = 245; 
 static unsigned short input_boost_duration __read_mostly = CONFIG_INPUT_BOOST_DURATION_MS;
 static unsigned short flex_boost_duration __read_mostly = CONFIG_FLEX_BOOST_DURATION_MS;
 static unsigned int input_thread_prio __read_mostly = CONFIG_INPUT_THREAD_PRIORITY;
@@ -260,13 +260,13 @@ static void set_gpu_boost(struct boost_drv *b, int freq)
 	int level;
 
 	/*if (gpu_oc) {*/
-		if (freq == 427)
+		if (freq == 445)
 			level = 5;
-		if (freq == 315)
+		if (freq == 345)
 			level = 6;
-		if (freq == 225)
+		if (freq == 255)
 			level = 7;
-		if (freq == 175)
+		if (freq == 245)
 			level = 8;
 	/*} else {
 		if (freq == 427)
