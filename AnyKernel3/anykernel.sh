@@ -4,7 +4,7 @@
 ## AnyKernel setup
 # begin properties
 properties() { '
-kernel.string=CANBERRY.7.0-VV3 For Xiaomi MI9 MIUI KernelSU-Next v1.0.9(12797) SUSFS v1.5.5
+kernel.string=CANBERRY.7.0-VV4 For Xiaomi MI9 MIUI KernelSU-Next v1.0.9(12797) SUSFS v1.5.5
 do.devicecheck=1
 do.modules=0
 do.systemless=0
@@ -35,14 +35,14 @@ split_boot;
 
 mv $home/rd-new.cpio $home/ramdisk-new.cpio
 
-ui_print "-> Installing CANBERRY.7.0-VV3 Magisk Module";
-CANBERRY7Magisk=/data/adb/modules/CANBERRY.7.0-VV3
-# Place CANBERRY.7.0-VV3 options
-rm -rf $CANBERRY7Magisk
-mkdir -p $CANBERRY7Magisk
-cp -Rf /tmp/anykernel/common/* $CANBERRY7Magisk
-chmod 755 $CANBERRY7Magisk/service.sh
-chmod 755 $CANBERRY7Magisk/post-fs-data.sh
+ui_print "-> Installing Module CANBERRY.7.0-VV4";
+CANBERRYKSUN=/data/adb/modules/CANBERRY.7.0-VV4
+# Place CANBERRY.7.0-VV4 options
+rm -rf $CANBERRYKSUN
+mkdir -p $CANBERRYKSUN
+cp -Rf /tmp/anykernel/common/* $CANBERRYKSUN
+chmod 755 $CANBERRYKSUN/service.sh
+chmod 755 $CANBERRYKSUN/post-fs-data.sh
 
 flash_boot;
 ## end install

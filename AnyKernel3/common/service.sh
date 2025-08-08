@@ -51,7 +51,7 @@ cpu_min_setup() {
 	SilverMin=350000
 	GoldMin=710400
 	PrimeMin=825600
-	GpuMinFreq=175
+	GpuMinFreq=245
 	echo $SilverMin > /sys/module/cpu_input_boost/parameters/input_boost_freq_lp
 	echo $GoldMin > /sys/module/cpu_input_boost/parameters/input_boost_freq_hp
 	echo $PrimeMin > /sys/module/cpu_input_boost/parameters/input_boost_freq_gold
@@ -65,7 +65,7 @@ cpu_min_setup() {
 }
 
 sleep_setup() {
-	echo "175" > /sys/module/cpu_input_boost/parameters/gpu_sleep_freq
+	echo "245" > /sys/module/cpu_input_boost/parameters/gpu_sleep_freq
 }
 
 boost_setup() {
