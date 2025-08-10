@@ -283,22 +283,39 @@ disable_thermal() {
 }
 
 optimized_dalvik_vm() {
-	setprop dalvik.vm.dex2oat-Xms 16m
-	setprop dalvik.vm.dex2oat-Xmx 512m
-	setprop dalvik.vm.heapmaxfree 32m
-	setprop dalvik.vm.heapminfree 8m
-	setprop dalvik.vm.heapsize 512m
-	setprop dalvik.vm.heaptargetutilization 0.5
-	setprop dalvik.vm.isa.arm.variant cortex-a76
-	setprop persist.dalvik.vm.dex2oat-threads 0
 	setprop dalvik.vm.bg-dex2oat-threads 0
-	setprop dalvik.vm.dex2oat-threads 0
-	setprop dalvik.vm.image-dex2oat-threads 0
-	setprop dalvik.vm.boot-dex2oat-threads 0
-	setprop dalvik.vm.jitmaxsize 256m
-	setprop dalvik.vm.jitthreshold 2500
-	setprop dalvik.vm.jittransitionweight 333
-	setprop dalvik.vm.jitprithreadweight 333
+   	setprop dalvik.vm.boot-dex2oat-threads 0
+   	setprop dalvik.vm.dex2oat-Xms 512m
+   	setprop dalvik.vm.dex2oat-Xmx 512m
+   	setprop dalvik.vm.dex2oat-max-image-block-size 524288
+   	setprop dalvik.vm.dex2oat-minidebuginfo true
+   	setprop dalvik.vm.dex2oat-resolve-startup-strings true
+   	setprop dalvik.vm.dex2oat-threads 0
+   	setprop dalvik.vm.dexopt.secondary true
+   	setprop dalvik.vm.heapgrowthlimit 64m
+   	setprop dalvik.vm.heapmaxfree 8m
+   	setprop dalvik.vm.heapminfree 2m
+   	setprop dalvik.vm.heapsize 128m
+   	setprop dalvik.vm.heapstartsize 10m
+   	setprop dalvik.vm.heaptargetutilization 0.5
+   	setprop dalvik.vm.image-dex2oat-Xms 512m
+   	setprop dalvik.vm.image-dex2oat-Xmx 512m
+   	setprop dalvik.vm.image-dex2oat-threads 0
+   	setprop dalvik.vm.isa.arm.features default
+   	setprop dalvik.vm.isa.arm.variant cortex-a76
+   	setprop dalvik.vm.isa.arm64.features default
+   	setprop dalvik.vm.isa.arm64.variant generic
+   	setprop dalvik.vm.jitmaxsize 64m
+   	setprop dalvik.vm.jitprithreadweight 333
+   	setprop dalvik.vm.jitthreshold 1500
+   	setprop dalvik.vm.jittransitionweight 333
+   	setprop dalvik.vm.minidebuginfo true
+   	setprop dalvik.vm.usejit true
+   	setprop dalvik.vm.usejitprofiles true
+   	setprop persist.dalvik.vm.dex2oat-threads 0
+   	setprop persist.vm.stackdump.threshold 0
+   	setprop ro.boot.hypvm disable
+   	setprop ro.dalvik.vm.native.bridge 0
 
 	setprop pm.dexopt.ab-ota speed-profile
 	setprop pm.dexopt.bg-dexopt verify
