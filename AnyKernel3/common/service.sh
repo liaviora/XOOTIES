@@ -3,7 +3,8 @@
 MODDIR=${0%/*}
 
 find /data/adb/ksu/log -type f -name "*.old.log" -delete
-echo "disabled" | tee /sys/class/thermal/thermal_zone*/mode
+# echo "disabled" | tee /sys/class/thermal/thermal_zone*/mode
+echo "0" | tee /sys/class/kgsl/kgsl-3d0/throttling
 
 profile_setup() {
 	sleep 15
@@ -123,7 +124,7 @@ for i in /sys/block/*/queue; do
      	echo "0" > $i/io_poll
      	echo "0" > $i/iostats
      	echo "0" > $i/nomerges
-     	echo "8192" > $i/read_ahead_kb
+     	echo "10240" > $i/read_ahead_kb
      	echo "5" > $i/nr_requests
      	echo "0" > $i/rotational
      	echo "1" > $i/rq_affinity
@@ -283,49 +284,51 @@ disable_thermal() {
 }
 
 optimized_dalvik_vm() {
-	setprop dalvik.vm.bg-dex2oat-threads 0
-   	setprop dalvik.vm.boot-dex2oat-threads 0
-   	setprop dalvik.vm.dex2oat-Xms 512m
-   	setprop dalvik.vm.dex2oat-Xmx 512m
-   	setprop dalvik.vm.dex2oat-max-image-block-size 524288
-   	setprop dalvik.vm.dex2oat-minidebuginfo true
-   	setprop dalvik.vm.dex2oat-resolve-startup-strings true
-   	setprop dalvik.vm.dex2oat-threads 0
-   	setprop dalvik.vm.dexopt.secondary true
-   	setprop dalvik.vm.heapgrowthlimit 64m
-   	setprop dalvik.vm.heapmaxfree 8m
-   	setprop dalvik.vm.heapminfree 2m
-   	setprop dalvik.vm.heapsize 128m
-   	setprop dalvik.vm.heapstartsize 10m
-   	setprop dalvik.vm.heaptargetutilization 0.5
-   	setprop dalvik.vm.image-dex2oat-Xms 512m
-   	setprop dalvik.vm.image-dex2oat-Xmx 512m
-   	setprop dalvik.vm.image-dex2oat-threads 0
-   	setprop dalvik.vm.isa.arm.features default
-   	setprop dalvik.vm.isa.arm.variant cortex-a76
-   	setprop dalvik.vm.isa.arm64.features default
-   	setprop dalvik.vm.isa.arm64.variant generic
-   	setprop dalvik.vm.jitmaxsize 64m
-   	setprop dalvik.vm.jitprithreadweight 333
-   	setprop dalvik.vm.jitthreshold 1500
-   	setprop dalvik.vm.jittransitionweight 333
-   	setprop dalvik.vm.minidebuginfo true
-   	setprop dalvik.vm.usejit true
-   	setprop dalvik.vm.usejitprofiles true
-   	setprop persist.dalvik.vm.dex2oat-threads 0
-   	setprop persist.vm.stackdump.threshold 0
-   	setprop ro.boot.hypvm disable
-   	setprop ro.dalvik.vm.native.bridge 0
+   setprop dalvik.vm.bg-dex2oat-threads 0
+   setprop dalvik.vm.boot-dex2oat-threads 0
+   setprop dalvik.vm.dex2oat-Xms 128m
+   setprop dalvik.vm.dex2oat-Xmx 256m
+   setprop dalvik.vm.dex2oat-max-image-block-size 524288
+   setprop dalvik.vm.dex2oat-minidebuginfo true
+   setprop dalvik.vm.dex2oat-resolve-startup-strings true
+   setprop dalvik.vm.dex2oat-threads 0
+   setprop dalvik.vm.dexopt.secondary false # Default "true"
+# Dalvik heap Configuration from me "Vuyume@Yume - 4096MB".
+   setprop dalvik.vm.heapgrowthlimit 192m
+   setprop dalvik.vm.heapmaxfree 16m
+   setprop dalvik.vm.heapminfree 8m
+   setprop dalvik.vm.heapsize 512m
+   setprop dalvik.vm.heapstartsize 8m
+   setprop dalvik.vm.heaptargetutilization 0.6
+# ======================================
+   setprop dalvik.vm.image-dex2oat-Xms 128m
+   setprop dalvik.vm.image-dex2oat-Xmx 256m
+   setprop dalvik.vm.image-dex2oat-threads 0
+   setprop dalvik.vm.isa.arm.features default
+   setprop dalvik.vm.isa.arm.variant cortex-a76
+   setprop dalvik.vm.isa.arm64.features default
+   setprop dalvik.vm.isa.arm64.variant generic
+   setprop dalvik.vm.jitmaxsize 85m
+   setprop dalvik.vm.jitprithreadweight 480
+   setprop dalvik.vm.jitthreshold 1250
+   setprop dalvik.vm.jittransitionweight 480
+   setprop dalvik.vm.minidebuginfo false
+   setprop dalvik.vm.usejit true
+   setprop dalvik.vm.usejitprofiles false # Default "true"
+   setprop persist.dalvik.vm.dex2oat-threads 0
+   setprop persist.vm.stackdump.threshold 0
+   setprop ro.boot.hypvm disable
+   setprop ro.dalvik.vm.native.bridge 0
 
-	setprop pm.dexopt.ab-ota speed-profile
-	setprop pm.dexopt.bg-dexopt verify
-	setprop pm.dexopt.boot verify
-	setprop pm.dexopt.first-boot quicken
-	setprop pm.dexopt.inactive verify
-	setprop pm.dexopt.install verify
-	setprop pm.dexopt.shared verify
-	setprop pm.dexopt.disable_bg_dexopt true
-	pm bg-dexopt-job --disable
+   setprop pm.dexopt.ab-ota speed-profile
+   setprop pm.dexopt.bg-dexopt verify
+   setprop pm.dexopt.boot verify
+   setprop pm.dexopt.first-boot quicken
+   setprop pm.dexopt.inactive verify
+   setprop pm.dexopt.install verify
+   setprop pm.dexopt.shared verify
+   setprop pm.dexopt.disable_bg_dexopt true
+   pm bg-dexopt-job --disable
 }
 
 setup() {

@@ -4,7 +4,7 @@
 ## AnyKernel setup
 # begin properties
 properties() { '
-kernel.string=CANBERRY.7.0-VV4 For Xiaomi MI9 MIUI KernelSU-Next v1.0.9(12797) SUSFS v1.5.5
+kernel.string=XOOTIES.5.0 For Xiaomi MI9 MIUI KernelSU-Next v1.1.1(12851) SUSFS v1.5.5
 do.devicecheck=1
 do.modules=0
 do.systemless=0
@@ -35,14 +35,14 @@ split_boot;
 
 mv $home/rd-new.cpio $home/ramdisk-new.cpio
 
-ui_print "-> Installing Module CANBERRY.7.0-VV4";
-CANBERRYKSUN=/data/adb/modules/CANBERRY.7.0-VV4
-# Place CANBERRY.7.0-VV4 options
-rm -rf $CANBERRYKSUN
-mkdir -p $CANBERRYKSUN
-cp -Rf /tmp/anykernel/common/* $CANBERRYKSUN
-chmod 755 $CANBERRYKSUN/service.sh
-chmod 755 $CANBERRYKSUN/post-fs-data.sh
+ui_print "-> Installing Module XOOTIES.5.0";
+XOOTIESKSUN=/data/adb/modules/XOOTIES.5.0
+# Place XOOTIESKSUN options
+rm -rf $XOOTIESKSUN
+mkdir -p $XOOTIESKSUN
+cp -Rf /tmp/anykernel/common/* $XOOTIESKSUN
+chmod 755 $XOOTIESKSUN/service.sh
+chmod 755 $XOOTIESKSUN/post-fs-data.sh
 
 flash_boot;
 ## end install
