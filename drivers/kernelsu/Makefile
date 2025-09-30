@@ -18,7 +18,7 @@ obj-$(CONFIG_KSU) += kernelsu.o
 
 REPO_OWNER := KernelSU-Next
 REPO_NAME := KernelSU-Next
-REPO_BRANCH := v1.0.9
+REPO_BRANCH := v1.1.1
 
 GIT_BIN := /usr/bin/env PATH="$$PATH":/usr/bin:/usr/local/bin git
 CURL_BIN := /usr/bin/env PATH="$$PATH":/usr/bin:/usr/local/bin curl
