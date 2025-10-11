@@ -3,23 +3,16 @@
 MODDIR=${0%/*}
 
 find /data/adb/ksu/log -type f -name "*.old.log" -delete
-# echo "disabled" | tee /sys/class/thermal/thermal_zone*/mode
+# Disable by me - echo "disabled" | tee /sys/class/thermal/thermal_zone*/mode
 echo "0" | tee /sys/class/kgsl/kgsl-3d0/throttling
 
 profile_setup() {
-	sleep 15
 	echo "0" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/up_rate_limit_us
-	echo "20000" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/down_rate_limit_us
+	echo "25600" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/down_rate_limit_us
 	echo "0" > /sys/devices/system/cpu/cpu4/cpufreq/nindiLV/up_rate_limit_us
-	echo "20000" > /sys/devices/system/cpu/cpu4/cpufreq/nindiLV/down_rate_limit_us
+	echo "25600" > /sys/devices/system/cpu/cpu4/cpufreq/nindiLV/down_rate_limit_us
 	echo "0" > /sys/devices/system/cpu/cpu7/cpufreq/nindiLV/up_rate_limit_us
-	echo "20000" > /sys/devices/system/cpu/cpu7/cpufreq/nindiLV/down_rate_limit_us
-	echo "1785600" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
-	echo "2419200" > /sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq
-	echo "2841600" > /sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq
-	echo "1478400" > /sys/module/cpu_input_boost/parameters/input_boost_freq_lp
-	echo "1286400" > /sys/module/cpu_input_boost/parameters/input_boost_freq_hp
-	echo "1286400" > /sys/module/cpu_input_boost/parameters/input_boost_freq_gold
+	echo "25600" > /sys/devices/system/cpu/cpu7/cpufreq/nindiLV/down_rate_limit_us
 	echo "1" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/pl
 	echo "2" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/bit_shift1
 	echo "2" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/bit_shift1_2
@@ -72,32 +65,29 @@ sleep_setup() {
 boost_setup() {
 for device in /sys/devices/platform/soc; do
 	for llccbw in $device/*cpu-llcc-ddr-bw/devfreq/*cpu-llcc-ddr-bw; do
-		echo "1720 2929 3879 5931 6881 8136" > $llccbw/bw_hwmon/mbps_zones
-		echo "8136" > $llccbw/max_freq
+		echo "1220 2929 3879 5931 6881 7163" > $llccbw/bw_hwmon/mbps_zones
+		echo "7163" > $llccbw/max_freq
 	done
         for npubw in $device/*npu-npu-ddr-bw/devfreq/*npu-npu-ddr-bw; do
-		echo "1720 2929 3879 5931 6881 8136" > $npubw/bw_hwmon/mbps_zones
+		echo "1220 2929 3879 5931 6881 7163" > $npubw/bw_hwmon/mbps_zones
 	done
 done
 	echo "225" > /sys/module/cpu_input_boost/parameters/gpu_boost_freq
-	echo "1720" > /sys/class/devfreq/soc:qcom,cpu0-llcc-ddr-lat/min_freq
-	echo "1720" > /sys/class/devfreq/soc:qcom,cpu4-llcc-ddr-lat/min_freq
-	echo "1720" > /sys/class/devfreq/soc:qcom,cpu7-llcc-ddr-lat/min_freq
-	echo "1612800000" > /sys/class/devfreq/soc:qcom,cpu0-cpu-l3-lat/min_freq
-	echo "1612800000" > /sys/class/devfreq/soc:qcom,cpu4-cpu-l3-lat/min_freq
-	echo "1612800000" > /sys/class/devfreq/soc:qcom,cpu7-cpu-l3-lat/min_freq
+	echo "1220" > /sys/class/devfreq/soc:qcom,cpu0-llcc-ddr-lat/min_freq
+	echo "1220" > /sys/class/devfreq/soc:qcom,cpu4-llcc-ddr-lat/min_freq
+	echo "1220" > /sys/class/devfreq/soc:qcom,cpu7-llcc-ddr-lat/min_freq
 	echo "-20" > /sys/module/cpu_input_boost/parameters/flex_stune_boost_offset
-	echo "500" > /sys/module/cpu_input_boost/parameters/input_boost_duration
-	echo "500" > /sys/module/devfreq_boost/parameters/input_boost_duration
-	echo "500" > /sys/module/devfreq_boost_ddr/parameters/input_boost_ddr_duration
-	echo "500" > /sys/module/devfreq_boost_gpu/parameters/input_boost_gpu_duration
+	echo "400" > /sys/module/cpu_input_boost/parameters/input_boost_duration
+	echo "400" > /sys/module/devfreq_boost/parameters/input_boost_duration
+	echo "400" > /sys/module/devfreq_boost_ddr/parameters/input_boost_ddr_duration
+	echo "400" > /sys/module/devfreq_boost_gpu/parameters/input_boost_gpu_duration
 	echo "15258" > /sys/module/devfreq_boost/parameters/devfreq_boost_freq
 	echo "15258" > /sys/module/devfreq_boost/parameters/devfreq_boost_freq_low
-	echo "8136" > /sys/module/devfreq_boost_ddr/parameters/devfreq_boost_ddr_freq
-	echo "8136" > /sys/module/devfreq_boost_ddr/parameters/devfreq_boost_ddr_freq_low
-	echo "8136" > /sys/module/devfreq_boost_gpu/parameters/devfreq_boost_gpu_freq
-	echo "8136" > /sys/module/devfreq_boost_gpu/parameters/devfreq_boost_gpu_freq_low
-	echo "500" > /sys/module/cpu_input_boost/parameters/stune_boost_extender_ms
+	echo "7163" > /sys/module/devfreq_boost_ddr/parameters/devfreq_boost_ddr_freq
+	echo "7163" > /sys/module/devfreq_boost_ddr/parameters/devfreq_boost_ddr_freq_low
+	echo "7163" > /sys/module/devfreq_boost_gpu/parameters/devfreq_boost_gpu_freq
+	echo "7163" > /sys/module/devfreq_boost_gpu/parameters/devfreq_boost_gpu_freq_low
+	echo "400" > /sys/module/cpu_input_boost/parameters/stune_boost_extender_ms
 	echo "250" > /sys/module/cpu_input_boost/parameters/max_stune_boost_extender_ms
 	echo "1000" > /sys/module/cpu_input_boost/parameters/gpu_boost_extender_ms
 	echo "1286400" > /sys/module/cpu_input_boost/parameters/flex_boost_freq_gold
@@ -112,6 +102,9 @@ done
 	echo "2841600" > /sys/module/cpu_input_boost/parameters/max_boost_freq_gold
 	echo "2419200" > /sys/module/cpu_input_boost/parameters/max_boost_freq_hp
 	echo "1885600" > /sys/module/cpu_input_boost/parameters/max_boost_freq_lp
+   	echo "1478400" > /sys/module/cpu_input_boost/parameters/input_boost_freq_lp
+	echo "1286400" > /sys/module/cpu_input_boost/parameters/input_boost_freq_hp
+	echo "1286400" > /sys/module/cpu_input_boost/parameters/input_boost_freq_gold
 }
 
 iosched_setup() {
@@ -124,7 +117,7 @@ for i in /sys/block/*/queue; do
      	echo "0" > $i/io_poll
      	echo "0" > $i/iostats
      	echo "0" > $i/nomerges
-     	echo "10240" > $i/read_ahead_kb
+     	echo "8193" > $i/read_ahead_kb
      	echo "5" > $i/nr_requests
      	echo "0" > $i/rotational
      	echo "1" > $i/rq_affinity
@@ -142,35 +135,6 @@ for i in /sys/block/*/queue; do
 	echo "1" > $i/iosched/slice_sync_us
 	echo "0" > $i/iosched/group_idle_us
 done
-}
-
-vm_setup() {
-        sleep 15
-        echo "8192" > /proc/sys/vm/admin_reserve_kbytes
-        echo "1" > /proc/sys/vm/compact_unevictable_allowed
-        echo "5" > /proc/sys/vm/dirty_background_ratio
-        echo "3000" > /proc/sys/vm/dirty_expire_centisecs
-        echo "10" > /proc/sys/vm/dirty_ratio
-        echo "500" > /proc/sys/vm/dirty_writeback_centisecs
-        echo "43200" > /proc/sys/vm/dirtytime_expire_seconds
-        echo "500" > /proc/sys/vm/extfrag_threshold
-        echo "256	256	32	0	0" > /proc/sys/vm/lowmem_reserve_ratio
-        echo "1048576" > /proc/sys/vm/max_map_count
-        echo "67584" > /proc/sys/vm/min_free_kbytes
-        echo "65536" > /proc/sys/vm/mmap_min_addr
-        echo "24" > /proc/sys/vm/mmap_rnd_bits
-        echo "16" > /proc/sys/vm/mmap_rnd_compat_bits
-        echo "1" > /proc/sys/vm/oom_dump_tasks
-        echo "1" > /proc/sys/vm/oom_kill_allocating_task
-        echo "50" > /proc/sys/vm/overcommit_ratio
-        echo "16" > /proc/sys/vm/page-cluster
-        echo "1" > /proc/sys/vm/stat_interval
-        echo "10" > /proc/sys/vm/swap_ratio
-        echo "1" > /proc/sys/vm/swap_ratio_enable
-        echo "10" > /proc/sys/vm/swappiness
-        echo "131072" > /proc/sya/vm/user_reserve_kbytes
-        echo "10" > /proc/sys/vm/vfs_cache_pressure
-        echo "10" > /proc/sys/vm/watermark_scale_factor
 }
 
 fsync_setup() {
@@ -215,17 +179,11 @@ fi;
 	echo "80" > /sys/devices/system/cpu/cpu4/cpufreq/nindiLV/hispeed_load
 	echo "80" > /sys/devices/system/cpu/cpu7/cpufreq/nindiLV/hispeed_load
 	echo "0" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/up_rate_limit_us
-	echo "20000" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/down_rate_limit_us
+	echo "25600" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/down_rate_limit_us
 	echo "0" > /sys/devices/system/cpu/cpu4/cpufreq/nindiLV/up_rate_limit_us
-	echo "20000" > /sys/devices/system/cpu/cpu4/cpufreq/nindiLV/down_rate_limit_us
+	echo "25600" > /sys/devices/system/cpu/cpu4/cpufreq/nindiLV/down_rate_limit_us
 	echo "0" > /sys/devices/system/cpu/cpu7/cpufreq/nindiLV/up_rate_limit_us
-	echo "20000" > /sys/devices/system/cpu/cpu7/cpufreq/nindiLV/down_rate_limit_us
-	echo "1885600" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
-	echo "2419200" > /sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq
-	echo "2841600" > /sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq
-	echo "1478400" > /sys/module/cpu_input_boost/parameters/input_boost_freq_lp
-	echo "1286400" > /sys/module/cpu_input_boost/parameters/input_boost_freq_hp
-	echo "1286400" > /sys/module/cpu_input_boost/parameters/input_boost_freq_gold
+	echo "25600" > /sys/devices/system/cpu/cpu7/cpufreq/nindiLV/down_rate_limit_us
 	echo "1" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/pl
 	echo "2" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/bit_shift1
 	echo "2" > /sys/devices/system/cpu/cpu0/cpufreq/nindiLV/bit_shift1_2
@@ -273,7 +231,6 @@ fi;
 	echo $GoldMin > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
 	echo $PrimeMin > /sys/module/cpu_input_boost/parameters/remove_input_boost_freq_gold
 	echo $PrimeMin > /sys/devices/system/cpu/cpu7/cpufreq/scaling_min_freq
-	echo "bbr" > /proc/sys/net/ipv4/tcp_congestion_control
 }
 
 disable_thermal() {
@@ -286,32 +243,32 @@ disable_thermal() {
 optimized_dalvik_vm() {
    setprop dalvik.vm.bg-dex2oat-threads 0
    setprop dalvik.vm.boot-dex2oat-threads 0
-   setprop dalvik.vm.dex2oat-Xms 128m
-   setprop dalvik.vm.dex2oat-Xmx 256m
+   setprop dalvik.vm.dex2oat-Xms 64m
+   setprop dalvik.vm.dex2oat-Xmx 64m
    setprop dalvik.vm.dex2oat-max-image-block-size 524288
    setprop dalvik.vm.dex2oat-minidebuginfo true
    setprop dalvik.vm.dex2oat-resolve-startup-strings true
    setprop dalvik.vm.dex2oat-threads 0
    setprop dalvik.vm.dexopt.secondary false # Default "true"
-# Dalvik heap Configuration from me "Vuyume@Yume - 4096MB".
+# Dalvik heap Configuration from me "Vuyume@Yume - 2048MB".
    setprop dalvik.vm.heapgrowthlimit 192m
-   setprop dalvik.vm.heapmaxfree 16m
-   setprop dalvik.vm.heapminfree 8m
+   setprop dalvik.vm.heapmaxfree 8m
+   setprop dalvik.vm.heapminfree 512k
    setprop dalvik.vm.heapsize 512m
    setprop dalvik.vm.heapstartsize 8m
-   setprop dalvik.vm.heaptargetutilization 0.6
+   setprop dalvik.vm.heaptargetutilization 0.75
 # ======================================
-   setprop dalvik.vm.image-dex2oat-Xms 128m
-   setprop dalvik.vm.image-dex2oat-Xmx 256m
+   setprop dalvik.vm.image-dex2oat-Xms 64m
+   setprop dalvik.vm.image-dex2oat-Xmx 64m
    setprop dalvik.vm.image-dex2oat-threads 0
    setprop dalvik.vm.isa.arm.features default
    setprop dalvik.vm.isa.arm.variant cortex-a76
    setprop dalvik.vm.isa.arm64.features default
    setprop dalvik.vm.isa.arm64.variant generic
-   setprop dalvik.vm.jitmaxsize 85m
-   setprop dalvik.vm.jitprithreadweight 480
-   setprop dalvik.vm.jitthreshold 1250
-   setprop dalvik.vm.jittransitionweight 480
+   setprop dalvik.vm.jitmaxsize 64m
+   setprop dalvik.vm.jitprithreadweight 488
+   setprop dalvik.vm.jitthreshold 9500
+   setprop dalvik.vm.jittransitionweight 488
    setprop dalvik.vm.minidebuginfo false
    setprop dalvik.vm.usejit true
    setprop dalvik.vm.usejitprofiles false # Default "true"
@@ -341,7 +298,6 @@ final_setup
 boost_setup
 disable_thermal
 optimized_dalvik_vm
-vm_setup
 exit 0
 }
 
